@@ -1,20 +1,21 @@
 class Solution {
     public int maxScore(int[] cardPoints, int k) {
-        int leftSum = 0;
-        int rightSum = 0;
-        int maxScore = 0;
-        for(int itr1=0;itr1<k;itr1++){
-            leftSum+=cardPoints[itr1];
-        }
-        maxScore = leftSum;
+        int lSum = 0;
+        int rSum = 0;
+        int max = 0;
+        int rIndex = cardPoints.length-1;
 
-        int rightIndex = cardPoints.length-1;
-        for(int itr2=k-1;itr2>=0;itr2--){
-            leftSum-=cardPoints[itr2];
-            rightSum+=cardPoints[rightIndex];
-            maxScore = Math.max(maxScore, leftSum+rightSum);
-            rightIndex--;
+        for(int itr1=0;itr1<k;itr1++){
+            lSum+=cardPoints[itr1];
         }
-        return maxScore;
+        max = lSum;
+
+        for(int itr1=k-1;itr1>=0;itr1--){
+            lSum-=cardPoints[itr1];
+            rSum+=cardPoints[rIndex];
+            max = Math.max(max,lSum+rSum);
+            rIndex--;
+        }
+        return max;
     }
 }
