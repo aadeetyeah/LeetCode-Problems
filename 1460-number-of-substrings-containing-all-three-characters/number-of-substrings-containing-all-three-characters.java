@@ -1,12 +1,14 @@
 class Solution {
     public int numberOfSubstrings(String s) {
-        Map<Character,Integer> memo = new HashMap<>();
+        Map<Character,Integer> m1 = new HashMap<>();
+
         int count = 0;
+        int ind = 0;
 
         for(int itr1 = 0;itr1<s.length();itr1++){
-            memo.put(s.charAt(itr1),itr1);
-            if(memo.containsKey('a') && memo.containsKey('b') && memo.containsKey('c')){
-                int ind = Math.min(memo.get('a'),Math.min(memo.get('b'),memo.get('c')));
+            m1.put(s.charAt(itr1),itr1);
+            if(m1.containsKey('a') && m1.containsKey('b') && m1.containsKey('c')){
+                ind = Math.min(m1.get('a'),Math.min(m1.get('b'),m1.get('c')));       
                 count+=ind+1;
             }
         }
