@@ -5,7 +5,6 @@ class Solution {
             minLen = Math.min(minLen,s.length());
         }
 
-        StringBuilder sb = new StringBuilder("");
         for(int itr1 = 0;itr1<minLen;itr1++){
             for(String s : strs){
                 if(s.charAt(itr1) != strs[0].charAt(itr1)){
